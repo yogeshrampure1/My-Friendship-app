@@ -1,69 +1,103 @@
+"use client";
+
+import React, { useEffect, useRef } from "react";
 import Image from "next/image";
+import { FEATURES, STEPS } from "@/lib/data";
+import { Icon } from "lucide-react";
+import { SectionHeading, SectionLabel } from "@/components/reusable";
+
+const placeholderOptions = [
+  "Enter something...",
+  "Type your name...",
+  "What are you thinking?",
+  "Share your thoughts...",
+  "Write something here...",
+];
 
 export default function Home() {
+  const [placeholder, setPlaceholder] = React.useState("Enter something...");
+  const inputValue = useRef("");
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setPlaceholder((prev) => {
+        const currentIndex = placeholderOptions.indexOf(prev);
+        const nextIndex = (currentIndex + 1) % placeholderOptions.length;
+        return placeholderOptions[nextIndex];
+      });
+    }, 2000);
+
+    return () => clearInterval(timer);
+  }, []);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="flex flex-col flex-1 items-center justify-center bg-black font-sans text-white">
+      My First Auth App
+      <textarea
+        className="border border-gray-300 rounded-md px-4 py-2 mt-4 w-full max-w-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-800 dark:text-white dark:border-gray-600"
+        placeholder={placeholder}
+        value={inputValue.current}
+        onChange={(e) => (inputValue.current = e.target.value)}
+      />
+      <button className="bg-blue-500 text-white px-4 py-2 rounded-md mt-4">
+        Submit
+      </button>
+      {/* FEATURES */}
+      <section className="px-4 pb-32">
+        <div className="mx-auto mb-14 max-w-5xl text-center">
+          <SectionLabel>Everything you need</SectionLabel>
+          <SectionHeading gray="From prompt" blue="to production." />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/6 bg-white/6 sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURES.map(({ icon: Icon, label, desc }) => (
+            <div
+              key={label}
+              className="group bg-[#0a0a0a] p-7 hover:bg-[#0f0f0f]"
+            >
+              <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-lg border border-white/8 bg-white/4 group-hover:border-white/15 group-hover:bg-white/8">
+                <Icon className="h-4 w-4 text-white/60 group-hover:text-blue-400/70" />
+              </div>
+              <p className="mb-2 text-sm font-semibold">{label}</p>
+              <p className="text-sm leading-relaxed text-white/40">{desc}</p>
+            </div>
+          ))}
         </div>
-      </main>
+      </section>
+      {/* HOW IT WORKS */}
+      <section className="px-4 pb-32">
+        <div className="mx-auto mb-14 max-w-3xl text-center">
+          <SectionLabel>How it works</SectionLabel>
+          <SectionHeading gray="Four steps" blue="to a working app." />
+        </div>
+
+        <div className="mx-auto max-w-3xl">
+          {STEPS.map((step, i) => (
+            <div key={step.number} className="flex gap-6">
+              <div className="flex flex-col items-center">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/4">
+                  <span className="font-mono text-xs font-semibold text-white/50">
+                    {step.number}
+                  </span>
+                </div>
+
+                {i < STEPS.length - 1 && (
+                  <div className="mt-2 h-full w-px bg-white/6" />
+                )}
+              </div>
+
+              <div className="pb-10 pt-1.5">
+                <p className="mb-1.5 text-sm font-semibold sm:text-base">
+                  {step.label}
+                </p>
+
+                <p className="text-sm leading-relaxed text-white/40">
+                  {step.desc}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
