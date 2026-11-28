@@ -32,7 +32,6 @@ export default function Home() {
 
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-black font-sans text-white">
-      My First Auth App
       <textarea
         className="border border-gray-300 rounded-md px-4 py-2 mt-4 w-full max-w-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-800 dark:text-white dark:border-gray-600"
         placeholder={placeholder}
