@@ -5,6 +5,12 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  images: {
+    remotePatterns: [
+      new URL("https://res.cloudinary.com/**"),
+      new URL("https://openpravatar.com/**"),
+    ],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

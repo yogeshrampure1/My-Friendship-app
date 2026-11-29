@@ -72,3 +72,25 @@ export const PLACEHOLDERS = [
   "An expense tracker with monthly breakdowns…",
   "A habit tracker with streaks and heatmaps…",
 ];
+
+export const dummyPhotos = [
+  {
+    id: 1,
+    name: "Bertie Yates",
+    age: 29,
+    images: [
+      "https://res.cloudinary.com/diqqf3eq2/image/upload/v1595959131/person-2_ipcjws.jpg",
+      "https://res.cloudinary.com/diqqf3eq2/image/upload/v1595959131/person-3_rxtqvi.jpg",
+      "https://res.cloudinary.com/diqqf3eq2/image/upload/v1586883417/person-3_ipa0mj.jpg",
+    ],
+  },
+  {
+    id: 2,
+    name: "Hester Hogan",
+    age: 32,
+    images: [
+      "https://res.cloudinary.com/diqqf3eq2/image/upload/v1586883334/person-1_rfzshl.jpg",
+      "https://res.cloudinary.com/diqqf3eq2/image/upload/v1586883423/person-4_t9nxjt.jpg",
+    ],
+  },
+];
